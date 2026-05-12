@@ -1,0 +1,195 @@
+/* 🌌 FONDO PRINCIPAL */
+body {
+  font-family: Arial;
+  margin: 0;
+  padding: 20px;
+
+  color: white;
+
+  /* ✅ RUTA CORRECTA (sube desde /css a /img) */
+  background-image: url("../img/fondo.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+
+  transition: all 0.3s ease;
+}
+
+/* 🌑 OVERLAY (mejorado con transición de tema) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: -1;
+  transition: 0.3s ease;
+}
+
+/* ☀️ MODO CLARO REAL */
+body.light {
+  color: #0f172a;
+}
+
+/* overlay más suave en modo claro */
+body.light::before {
+  background: rgba(255,255,255,0.6);
+}
+
+/* cards en modo claro */
+body.light li {
+  background: rgba(255,255,255,0.85);
+  color: #0f172a;
+}
+
+/* botones en modo claro */
+body.light button {
+  background: #0ea5e9;
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+}
+
+/* 🧩 LOGO */
+.logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.logo img {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+.logo h1 {
+  font-size: 22px;
+  margin: 0;
+}
+
+/* STATS */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 10px;
+}
+
+/* INPUTS */
+.creator, .tools {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+
+input, select {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+}
+
+/* BOTONES */
+button {
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: none;
+  background: #38bdf8;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: #0ea5e9;
+}
+
+/* LISTA */
+ul {
+  list-style: none;
+  padding: 0;
+  max-width: 600px;
+  margin: auto;
+}
+
+li {
+  background: rgba(30, 41, 59, 0.7);
+  margin: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+
+  animation: fadeIn 0.3s ease;
+}
+
+/* animación entrada */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.done {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+/* MENSAJES */
+#message {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+}
+
+.msg {
+  background: #38bdf8;
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 5px;
+  animation: pop 0.3s ease;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 40px;
+  padding: 15px;
+
+  font-size: 14px;
+  opacity: 0.7;
+
+  backdrop-filter: blur(6px);
+}
+body.light .footer {
+  color: #0f172a;
+  opacity: 0.6;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 📱 MOBILE */
+@media (max-width: 768px) {
+  input, select, button {
+    width: 100%;
+  }
+}

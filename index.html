@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlowDay</title>
+
+  <!-- 🌟 favicon -->
+  <link rel="icon" href="img/favicon.png">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+<header class="header">
+
+  <!-- 🧩 LOGO -->
+  <div class="logo">
+    <img src="img/logo.jpeg" alt="FlowDay logo">
+    <h1>FlowDay</h1>
+  </div>
+
+  <div class="stats">
+    <div id="stat"></div>
+    <div id="todayCount"></div>
+    <div id="productivity"></div>
+  </div>
+
+  <button onclick="toggleTheme()" id="themeBtn">🌙</button>
+</header>
+
+<section class="creator">
+
+  <input id="taskInput" placeholder="Nueva tarea...">
+  <input id="dateInput" type="date">
+
+  <select id="priorityInput">
+    <option value="alta">Alta</option>
+    <option value="media">Media</option>
+    <option value="baja">Baja</option>
+  </select>
+
+  <button onclick="addTask()">Agregar</button>
+
+</section>
+
+<section class="tools">
+
+  <button onclick="clearCompleted()">🧹 Limpiar hechas</button>
+  <button onclick="completeAll()">✔ Completar todo</button>
+  <button onclick="clearAll()">❌ Borrar todo</button>
+
+</section>
+
+<ul id="list"></ul>
+
+<div id="message"></div>
+
+<footer class="footer">
+  <p>FlowDay © 2026 · Tu organizador personal</p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
